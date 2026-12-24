@@ -1,0 +1,18 @@
+{
+  "name": "couponsrouter",
+  "version": "1.2.0",
+  "description": "Find coupon codes that were tested in a real cart, and check the discount is real before you pay.",
+  "author": {
+    "name": "CouponsRouter",
+    "url": "https://couponsrouter.com"
+  },
+  "homepage": "https://couponsrouter.com/install/claude-code/",
+  "repository": "https://github.com/couponsrouter/plugin",
+  "license": "MIT",
+  "keywords": [
+    "coupons",
+    "promo codes",
+    "shopping",
+    "mcp"
+  ]
+}

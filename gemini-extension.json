@@ -1,0 +1,10 @@
+{
+  "name": "couponsrouter",
+  "version": "1.2.0",
+  "description": "Find coupon codes that were tested in a real cart, and check the discount is real before you pay.",
+  "mcpServers": {
+    "couponsrouter": {
+      "httpUrl": "https://couponsrouter.com/mcp/v1"
+    }
+  }
+}

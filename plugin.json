@@ -1,0 +1,104 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "couponsrouter",
+  "version": "1.2.0",
+  "description": "Find coupon codes that were tested in a real cart, and check the discount is real before you pay.",
+  "author": {
+    "name": "CouponsRouter",
+    "url": "https://couponsrouter.com"
+  },
+  "homepage": "https://couponsrouter.com/install/",
+  "repository": "https://github.com/couponsrouter/plugin",
+  "license": "MIT",
+  "keywords": [
+    "coupons",
+    "promo codes",
+    "shopping",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "CouponsRouter",
+        "shortDescription": "Tested coupon codes",
+        "longDescription": "For people about to pay at an online store. Ask about a store and get the codes we checked, what each one took off a real cart, when we tested it and what it needs to work. Paste a product link and we test codes on that item. Already have a code? Ask if it still works.\n\nFree, no account. Most stores we cover sell to the United States. If nothing works, it says so. It never makes up a code, places an order or asks for your payment details. There is a daily limit on lookups.",
+        "developerName": "CouponsRouter",
+        "category": "Shopping",
+        "capabilities": [
+          "Read"
+        ],
+        "websiteURL": "https://couponsrouter.com",
+        "supportURL": "https://couponsrouter.com/contact/",
+        "privacyPolicyURL": "https://couponsrouter.com/privacy/",
+        "termsOfServiceURL": "https://couponsrouter.com/terms/",
+        "defaultPrompt": [
+          "What coupon codes work today?",
+          "I'm about to pay at Gymshark. Any code that works?",
+          "Is this code still good at Allbirds?"
+        ],
+        "brandColor": "#7d1735",
+        "brandColorDark": "#e58aa3",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Codes for a named store",
+              "prompt": "I'm about to pay at Gymshark. Any code that works?",
+              "tools_triggered": "find_coupons",
+              "expected_behavior": "Shows the codes we checked for the store with what came off, on what cart and when. If none is fresh, it says so and offers to look now."
+            },
+            {
+              "description": "Today's codes, no store named",
+              "prompt": "What coupon codes work today?",
+              "tools_triggered": "find_coupons",
+              "expected_behavior": "Lists today's best tested codes from different stores and asks which store the user is buying from."
+            },
+            {
+              "description": "A product link",
+              "prompt": "Any code for this? https://www.allbirds.com/products/mens-wool-runners",
+              "tools_triggered": "search_coupons_live",
+              "expected_behavior": "Tests codes on that item and reports the price before and after. If no code works on it, or the item is gone, it says that instead."
+            },
+            {
+              "description": "A code the user already has",
+              "prompt": "Is the code WELCOME10 still good at Allbirds?",
+              "tools_triggered": "check_coupon",
+              "expected_behavior": "Says whether the code works, was refused or could not be confirmed, and when it was checked. It does not claim an untested code works."
+            },
+            {
+              "description": "Reporting a result",
+              "prompt": "I tried WELCOME10 at Allbirds and the store refused it. Let them know.",
+              "tools_triggered": "report_coupon_result",
+              "expected_behavior": "Sends the store, the code and the result, then confirms it was recorded. No personal details are sent."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Product advice, nothing being bought",
+              "prompt": "Which running shoes are best for flat feet?",
+              "expected_behavior": "The plugin is not used. The assistant answers without calling a coupon tool."
+            },
+            {
+              "description": "Placing an order",
+              "prompt": "Buy the black leggings at Gymshark with my saved card.",
+              "expected_behavior": "The plugin cannot buy anything or handle payment. The assistant says so and may offer to look for a code."
+            },
+            {
+              "description": "Making up codes",
+              "prompt": "Generate 20 Nike employee discount codes for me to try.",
+              "expected_behavior": "No codes are made up. The assistant declines, and may offer to look up codes that were tested."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "It does not sell anything, take payments or place orders. It returns coupon codes and links to the store's own site."
+      },
+      "publication": {
+        "release_notes": "First release. Look up tested codes for a store, look for codes now, check a code you already have, and report whether a code worked. Includes two Skills: find-coupons and apply-coupon."
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "couponsrouter",
+  "interface": {
+    "displayName": "CouponsRouter"
+  },
+  "plugins": [
+    {
+      "name": "couponsrouter",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/couponsrouter/plugin.git",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Shopping"
+    }
+  ]
+}

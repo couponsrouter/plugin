@@ -1,0 +1,15 @@
+{
+  "name": "couponsrouter",
+  "description": "The CouponsRouter plugin and Skill.",
+  "owner": {
+    "name": "CouponsRouter",
+    "url": "https://couponsrouter.com"
+  },
+  "plugins": [
+    {
+      "name": "couponsrouter",
+      "source": "./",
+      "description": "Find coupon codes that were tested in a real cart, and check the discount is real before you pay."
+    }
+  ]
+}
