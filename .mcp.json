@@ -2,7 +2,7 @@
   "mcpServers": {
     "couponsrouter": {
       "type": "http",
-      "url": "https://couponsrouter.com/mcp/v1"
+      "url": "https://couponsrouter.com/mcp/listed/v1"
     }
   }
 }

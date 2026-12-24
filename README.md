@@ -17,10 +17,11 @@ It connects your assistant to CouponsRouter and adds two Skills. There are no co
 |---|---|
 | Claude Code | `/plugin marketplace add couponsrouter/plugin`, then `/plugin install couponsrouter@couponsrouter` |
 | Codex | `codex plugin marketplace add couponsrouter/plugin`, then `codex plugin add couponsrouter@couponsrouter` |
-| ChatGPT, Claude | [Steps for each tool](https://couponsrouter.com/install/) |
+| Claude | [Add it from Claude's directory](https://claude.ai/directory/couponsrouter) |
+| ChatGPT | [Step by step](https://couponsrouter.com/install/chatgpt/) |
 | Only the Skills | `npx skills add https://couponsrouter.com` |
 
-MCP server: `https://couponsrouter.com/mcp/v1` (streamable HTTP, no sign-in). Any other tool that speaks MCP can use this address.
+MCP server: `https://couponsrouter.com/mcp/listed/v1` (streamable HTTP, no sign-in). Any other tool that speaks MCP can use this address.
 
 ## What we receive
 

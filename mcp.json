@@ -3,7 +3,7 @@
   "mcpServers": {
     "couponsrouter": {
       "type": "streamable-http",
-      "url": "https://couponsrouter.com/mcp/v1",
+      "url": "https://couponsrouter.com/mcp/listed/v1",
       "extensions": {
         "com.openai": {
           "auth": {

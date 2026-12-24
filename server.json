@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.couponsrouter/coupons",
+  "title": "CouponsRouter",
+  "description": "Coupon codes for US online stores, tested in a real cart: what each took off, and when.",
+  "version": "1.2.1",
+  "websiteUrl": "https://couponsrouter.com",
+  "repository": {
+    "url": "https://github.com/couponsrouter/plugin",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://couponsrouter.com/logo.png",
+      "mimeType": "image/png"
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://couponsrouter.com/mcp/listed/v1"
+    }
+  ]
+}
