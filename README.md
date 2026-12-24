@@ -1,36 +1,234 @@
 # CouponsRouter plugin
 
-Find coupon codes that were tested in a real cart, from inside your AI assistant. Free, no account.
+![CouponsRouter: discount codes, tested in real carts. An example receipt shows a $100.00 cart going down to $80.00.](.github/banner.png)
 
-It connects your assistant to CouponsRouter and adds two Skills. There are no codes in this repository.
+[![Release](https://img.shields.io/github/v/release/couponsrouter/plugin?color=7d1735)](https://github.com/couponsrouter/plugin/releases) [![License: MIT](https://img.shields.io/badge/license-MIT-7d1735)](LICENSE) [![MCP Registry](https://img.shields.io/badge/MCP_Registry-com.couponsrouter%2Fcoupons-7d1735)](https://registry.modelcontextprotocol.io/?q=couponsrouter)
 
-| Part | What it does |
-|---|---|
-| [MCP server](mcp.json) | Look up a store, look for codes now, check a code you already have, report whether a code worked |
-| [`find-coupons`](skills/find-coupons/SKILL.md) | Tells your assistant when to look and how to answer without guessing |
-| [`apply-coupon`](skills/apply-coupon/SKILL.md) | For assistants that can fill a cart: apply the code, check that the total went down, stop before the order |
-| [`/coupon`](commands/coupon.md) | A shortcut in Claude Code: `/couponsrouter:coupon allbirds.com 120` |
+Ask your AI assistant for a coupon code before you pay. It answers with codes we tried in a real cart: what each one took off, when, and which ones the store refused. For US online stores. Free, no account.
+
+> **You:** I'm about to pay at Example Store. My cart is $136. Any code that works?
+>
+> **Your assistant:** Yes. `SAMPLE20` took $27.20 off a $136.00 cart when it was tested 3 hours ago. It's for first orders only. Two other codes were refused today: one has expired, and one needs a bigger cart.
+
+The store and the code in this example are made up. There are no codes in this repository.
+
+**[Install](#install)** · [What to ask](#what-to-ask) · [Tools](#tools) · [Labels](#what-the-labels-mean) · [Limits](#limits) · [Privacy](#what-we-receive) · [Problems](#if-something-doesnt-work)
 
 ## Install
 
-| Tool | How |
-|---|---|
-| Claude Code | `/plugin marketplace add couponsrouter/plugin`, then `/plugin install couponsrouter@couponsrouter` |
-| Codex | `codex plugin marketplace add couponsrouter/plugin`, then `codex plugin add couponsrouter@couponsrouter` |
-| Claude | [Add it from Claude's directory](https://claude.ai/directory/couponsrouter) |
-| ChatGPT | [Step by step](https://couponsrouter.com/install/chatgpt/) |
-| Only the Skills | `npx skills add https://couponsrouter.com` |
+### Claude
 
-MCP server: `https://couponsrouter.com/mcp/listed/v1` (streamable HTTP, no sign-in). Any other tool that speaks MCP can use this address.
+[Add it from Claude's directory](https://claude.ai/directory/couponsrouter). It works on all plans.
+
+### Claude Code
+
+```
+/plugin marketplace add couponsrouter/plugin
+/plugin install couponsrouter@couponsrouter
+```
+
+### Codex
+
+```
+codex plugin marketplace add couponsrouter/plugin
+codex plugin add couponsrouter@couponsrouter
+```
+
+### Gemini CLI
+
+```
+gemini extensions install https://github.com/couponsrouter/plugin
+```
+
+### ChatGPT
+
+It isn't in the directory yet. You can [add it yourself](https://couponsrouter.com/install/chatgpt/) in a few steps.
+
+### Cursor, VS Code and other apps that use MCP
+
+Add this address as a remote server. The transport is streamable HTTP. Choose no authentication.
+
+```
+https://couponsrouter.com/mcp/listed/v1
+```
+
+<details>
+<summary>Cursor: <code>~/.cursor/mcp.json</code></summary>
+
+```json
+{
+  "mcpServers": {
+    "couponsrouter": { "url": "https://couponsrouter.com/mcp/listed/v1" }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary>VS Code: <code>.vscode/mcp.json</code></summary>
+
+```json
+{
+  "servers": {
+    "couponsrouter": { "type": "http", "url": "https://couponsrouter.com/mcp/listed/v1" }
+  }
+}
+```
+
+</details>
+
+### Only the Skills
+
+```
+npx skills add couponsrouter/plugin
+```
+
+Without the server, the Skill reads the public store pages on couponsrouter.com instead.
+
+Start a new chat or session after you install. We ran the Claude Code, Codex, Gemini CLI and Skills commands ourselves. The Cursor and VS Code settings follow the documentation of those apps.
+
+## What to ask
+
+- What coupon codes work today?
+- I'm about to pay at Gymshark. Any code that works?
+- Is this code still good at Allbirds?
+- Any code for this? (and paste a product link)
+- Which beauty stores do you cover?
+
+In Claude Code there is also a shortcut: `/couponsrouter:coupon allbirds.com 120` looks for codes that fit a $120 cart.
+
+## What you get
+
+| Part | What it does |
+|---|---|
+| [MCP server](mcp.json) | Four tools that look up, test and check codes |
+| [`find-coupons`](skills/find-coupons/SKILL.md) | A Skill that tells your assistant when to look and how to answer without guessing |
+| [`apply-coupon`](skills/apply-coupon/SKILL.md) | A Skill for assistants that can fill a cart: apply the code, check that the total went down, stop before the order |
+| [`/coupon`](commands/coupon.md) | The shortcut in Claude Code |
+
+## Tools
+
+| Tool | What it does | What it changes |
+|---|---|---|
+| `find_coupons` | Codes we already checked for a store, best first. With no store named, today's best from different stores | Nothing |
+| `search_coupons_live` | Looks right now, in up to 30 seconds. With a product link, it tests codes in a cart that holds that item | Uses one of the day's live checks. The cart is ours, never yours |
+| `check_coupon` | Says whether one code works at one store, and why not if it was refused | Nothing |
+| `report_coupon_result` | Tells us that a code worked or failed | Adds one report to that code |
+
+Every input, status and error is in the [full reference](https://couponsrouter.com/developers/#reference).
+
+<details>
+<summary>Call it without an app</summary>
+
+```sh
+curl https://couponsrouter.com/mcp/listed/v1 \
+  -H 'content-type: application/json' \
+  -H 'accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call",
+       "params":{"name":"find_coupons",
+                 "arguments":{"merchant":"Allbirds","cart_total":120}}}'
+```
+
+The answer comes as text and as structured data. One offer looks like this, with a made-up code:
+
+```json
+{
+  "code": "SAMPLE20",
+  "label": "tested",
+  "verified_at": "2026-12-22T10:20:00Z",
+  "tested_saving": "27.20 USD",
+  "tested_cart": "136.00 USD",
+  "conditions": ["first order only"]
+}
+```
+
+</details>
+
+## What the labels mean
+
+| Label | What it means |
+|---|---|
+| `tested` | We put it in a real cart in the last 72 hours and the total went down |
+| `source_confirmed` | The store or its partner published it. We haven't tested it |
+| `recently_used` | It was reported working in the last 72 hours. We haven't tested it |
+
+Codes with no recent proof come in a separate list, so your assistant can keep them apart.
+
+The saving is the difference between two cart totals, with and without the code. It isn't the number printed next to the code. [How we test](https://couponsrouter.com/how-we-test/)
+
+A tested code worked in our cart at the time shown. Stores can change or end a code at any time, so check the total before you pay.
+
+## What it doesn't do
+
+- It doesn't sign in, pay or place an order. It can't see your accounts or your cart.
+- It doesn't make up codes. If nothing works, it says so.
+- It doesn't cover every store. Here are the [stores we check](https://couponsrouter.com/stores/). For others it can look on the spot.
+- Marketplaces such as Amazon, Etsy and eBay have no code for the whole site. Each seller sets their own.
+
+## Limits
+
+Each network can look up 10 stores and run 5 live checks a day. Asking about the same store again that day is free. The count starts over at midnight US Eastern time.
+
+Need more? Write to contact@couponsrouter.com.
 
 ## What we receive
 
-What your assistant sends to answer you: the store or product link, the country, a cart total or a code if you mention one, and whether a code worked. The tools don't ask for your conversation, name or email. They can't sign in, place orders or change anything in your accounts. [Privacy](https://couponsrouter.com/privacy/)
+What your assistant sends to answer you: the store or product link, the country, a cart total, a code or whether it's a first order if you mention them, and whether a code worked. The tools don't ask for your conversation, name or email.
 
-## Questions
+For each call we record the tool, the store, the result and how long it took. We delete these records after 90 days. We don't store IP addresses, and we don't sell data. [Privacy](https://couponsrouter.com/privacy/) · [How we make money](https://couponsrouter.com/disclosure/)
+
+## If something doesn't work
+
+| What you see | What to do |
+|---|---|
+| The tools don't show up | Start a new chat or session. In Claude Code, Codex and Gemini CLI, `/mcp` shows whether `couponsrouter` is connected |
+| "Failed to connect" | Try again. Some apps give up after a few seconds on a slow connection |
+| ChatGPT asks for OAuth settings | Set authentication to none. There is no sign-in |
+| The daily limit is reached | It starts over at midnight US Eastern time |
+| The store refused a tested code | Check its conditions: a first order, a minimum, or only some items. Then tell your assistant it failed, so it can report it |
+
+Still stuck? [Open an issue](https://github.com/couponsrouter/plugin/issues/new/choose).
+
+## Update or remove
+
+| App | Update | Remove |
+|---|---|---|
+| Claude Code | `claude plugin marketplace update couponsrouter`<br>`claude plugin update couponsrouter@couponsrouter` | `claude plugin uninstall couponsrouter@couponsrouter` |
+| Codex | `codex plugin marketplace upgrade couponsrouter` | `codex plugin remove couponsrouter@couponsrouter` |
+| Gemini CLI | `gemini extensions update couponsrouter` | `gemini extensions uninstall couponsrouter` |
+
+Start a new session after an update. What changed is in the [changelog](CHANGELOG.md).
+
+## What's in this repository
+
+```
+skills/                 the two Skills
+commands/               the /coupon shortcut for Claude Code
+mcp.json, .mcp.json     where the server is
+plugin.json             plugin manifest
+.claude-plugin/         manifest and marketplace for Claude Code
+.agents/plugins/        marketplace for Codex
+gemini-extension.json   manifest for Gemini CLI
+server.json             our entry in the MCP Registry
+assets/                 logo
+```
+
+The website, the server and the codes aren't in here.
+
+## Also listed on
+
+[Claude's directory](https://claude.ai/directory/couponsrouter) · [MCP Registry](https://registry.modelcontextprotocol.io/?q=couponsrouter) · [Glama](https://glama.ai/mcp/connectors/com.couponsrouter/coupons) · [skills.sh](https://www.skills.sh/couponsrouter/plugin)
+
+## Help
+
+- A code didn't work, or a store is missing: [contact us](https://couponsrouter.com/contact/)
+- The plugin doesn't work: [open an issue](https://github.com/couponsrouter/plugin/issues/new/choose)
+- A security problem: [how to report it](SECURITY.md)
+- You want to change something: [contributing](CONTRIBUTING.md)
 
 Run by Pop Maker LLC. Write to contact@couponsrouter.com.
 
 ## License
 
-MIT
+[MIT](LICENSE) for the files in this repository. Our codes and test results come under the [terms of use](https://couponsrouter.com/terms/).

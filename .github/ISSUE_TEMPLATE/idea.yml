@@ -1,0 +1,15 @@
+name: Suggest a change
+description: Another app, a better answer, or clearer documentation.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: want
+    attributes:
+      label: What would you like to do?
+      description: Describe what you want to get done. An example of what you'd ask your assistant helps a lot.
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: What happens today?

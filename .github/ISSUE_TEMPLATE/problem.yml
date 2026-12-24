@@ -1,0 +1,41 @@
+name: The plugin doesn't work
+description: An install fails, the tools don't show up, or your assistant uses them badly.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Did a code fail, or is a store missing? [Contact us](https://couponsrouter.com/contact/) instead.
+        Please don't post passwords, card numbers or order details here.
+  - type: dropdown
+    id: app
+    attributes:
+      label: Which app do you use?
+      options:
+        - ChatGPT
+        - Claude
+        - Claude Code
+        - Codex
+        - Cursor
+        - Gemini CLI
+        - VS Code
+        - Another app
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened?
+      description: What you asked or ran, and what you saw. Copy the error text if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: The plugin and the app, if you know them.
+      placeholder: Plugin 1.2.1, Claude Code 2.1.141

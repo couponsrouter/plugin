@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: A code didn't work, or a store is missing
+    url: https://couponsrouter.com/contact/
+    about: Tell us the store and the code.
+  - name: Report a security problem
+    url: https://github.com/couponsrouter/plugin/blob/main/SECURITY.md
+    about: Please write to us instead of opening a public issue.
