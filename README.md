@@ -174,7 +174,7 @@ Need more? Write to contact@couponsrouter.com.
 
 ## What we receive
 
-What your assistant sends to answer you: the store or product link, the country, a cart total, a code or whether it's a first order if you mention them, and whether a code worked. The tools don't ask for your conversation, name or email.
+What your assistant sends to answer you: the store or product link, and the country. If you mention them, also a cart total, a code, or that it's your first order. When you say whether a code worked, it sends that too. The tools don't ask for your conversation, name or email.
 
 For each call we record the tool, the store, the result and how long it took. We delete these records after 90 days. We don't store IP addresses, and we don't sell data. [Privacy](https://couponsrouter.com/privacy/) · [How we make money](https://couponsrouter.com/disclosure/)
 
