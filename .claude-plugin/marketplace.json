@@ -9,7 +9,7 @@
     {
       "name": "couponsrouter",
       "source": "./",
-      "description": "Find coupon codes that were tested in a real cart, and check the discount is real before you pay."
+      "description": "Find coupon codes for online stores and see the proof: tested in our own cart, used recently, or published by the store."
     }
   ]
 }

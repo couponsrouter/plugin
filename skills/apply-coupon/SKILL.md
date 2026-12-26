@@ -21,4 +21,4 @@ license: MIT
 
 ## Afterwards
 - Ask before you leave the cart in a different state than you found it.
-- If you have the `report_coupon_result` tool, report whether the code worked. Send only the store, the code and the result.
+- If you have the `report_coupon_result` tool, report whether the code worked. It takes the code's offer id from the lookup and whether it worked.

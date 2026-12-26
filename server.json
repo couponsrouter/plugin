@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.couponsrouter/coupons",
   "title": "CouponsRouter",
-  "description": "Coupon codes for US online stores, tested in a real cart: what each took off, and when.",
-  "version": "1.2.1",
+  "description": "Coupon codes for online stores with proof: cart-tested, used recently, or from the store.",
+  "version": "1.3.0",
   "websiteUrl": "https://couponsrouter.com",
   "repository": {
     "url": "https://github.com/couponsrouter/plugin",

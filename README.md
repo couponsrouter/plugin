@@ -4,7 +4,7 @@
 
 [![Release](https://img.shields.io/github/v/release/couponsrouter/plugin?color=7d1735)](https://github.com/couponsrouter/plugin/releases) [![License: MIT](https://img.shields.io/badge/license-MIT-7d1735)](LICENSE) [![MCP Registry](https://img.shields.io/badge/MCP_Registry-com.couponsrouter%2Fcoupons-7d1735)](https://registry.modelcontextprotocol.io/?q=couponsrouter)
 
-Ask your AI assistant for a coupon code before you pay. It answers with codes we tried in a real cart: what each one took off, when, and which ones the store refused. For US online stores. Free, no account.
+Ask your AI assistant for a coupon code before you pay. It answers with codes and their proof: what a code took off when we tried it in a real cart, when it last worked, and which ones the store refused. Found a code somewhere else? It can try that one too. Free, no account.
 
 > **You:** I'm about to pay at Example Store. My cart is $136. Any code that works?
 >
@@ -94,6 +94,7 @@ Start a new chat or session after you install. We ran the Claude Code, Codex, Ge
 - I'm about to pay at Gymshark. Any code that works?
 - Is this code still good at Allbirds?
 - Any code for this? (and paste a product link)
+- I found SAMPLE20 on a blog. Does it work at Allbirds?
 - Which beauty stores do you cover?
 
 In Claude Code there is also a shortcut: `/couponsrouter:coupon allbirds.com 120` looks for codes that fit a $120 cart.
@@ -111,9 +112,9 @@ In Claude Code there is also a shortcut: `/couponsrouter:coupon allbirds.com 120
 
 | Tool | What it does | What it changes |
 |---|---|---|
-| `find_coupons` | Codes we already checked for a store, best first. With no store named, today's best from different stores | Nothing |
-| `search_coupons_live` | Looks right now, in up to 30 seconds. With a product link, it tests codes in a cart that holds that item | Uses one of the day's live checks. The cart is ours, never yours |
-| `check_coupon` | Says whether one code works at one store, and why not if it was refused | Nothing |
+| `find_coupons` | Codes for a store with their proof, strongest first. With no store named, today's best tested codes from different stores | Nothing |
+| `search_coupons_live` | Looks right now, in up to 30 seconds. With a product link, it tests codes in a cart that holds that item. With codes your assistant already has, it tries those too | Uses one of the day's live checks. The cart is ours, never yours |
+| `check_coupon` | Says whether one code works at one store, from our latest checks, and why not if it was refused | Nothing |
 | `report_coupon_result` | Tells us that a code worked or failed | Adds one report to that code |
 
 Every input, status and error is in the [full reference](https://couponsrouter.com/developers/#reference).
@@ -145,15 +146,21 @@ The answer comes as text and as structured data. One offer looks like this, with
 
 </details>
 
+## Codes from somewhere else
+
+We don't have every code. Your assistant may read one on a page, or you may have one in an email. It can pass yours and up to eight others to `search_coupons_live`, with the store or a product link. We put them in a real cart at that store and say what came off, or why the store refused. Nothing is ordered.
+
+This works at stores that let us use a cart. If a store doesn't, the answer says the codes aren't confirmed.
+
 ## What the labels mean
 
 | Label | What it means |
 |---|---|
 | `tested` | We put it in a real cart in the last 72 hours and the total went down |
-| `source_confirmed` | The store or its partner published it. We haven't tested it |
-| `recently_used` | It was reported working in the last 72 hours. We haven't tested it |
+| `source_confirmed` | The store or a partner published it |
+| `recently_used` | A coupon site or shoppers reported it working in the last 72 hours |
 
-Codes with no recent proof come in a separate list, so your assistant can keep them apart.
+Only `tested` means we tried the code ourselves. These are the same codes, labels and times you see on [couponsrouter.com](https://couponsrouter.com/stores/).
 
 The saving is the difference between two cart totals, with and without the code. It isn't the number printed next to the code. [How we test](https://couponsrouter.com/how-we-test/)
 
@@ -163,8 +170,9 @@ A tested code worked in our cart at the time shown. Stores can change or end a c
 
 - It doesn't sign in, pay or place an order. It can't see your accounts or your cart.
 - It doesn't make up codes. If nothing works, it says so.
-- It doesn't cover every store. Here are the [stores we check](https://couponsrouter.com/stores/). For others it can look on the spot.
+- It doesn't cover every store. Here are the [stores we check](https://couponsrouter.com/stores/). For others it can look on the spot. Most of the stores we check every day sell to the United States, and you can ask about stores in other countries too.
 - Marketplaces such as Amazon, Etsy and eBay have no code for the whole site. Each seller sets their own.
+- It doesn't look for codes at stores that sell tobacco, vapes, alcohol, cannabis, weapons, adult products, gambling or prescription drugs.
 
 ## Limits
 
@@ -174,7 +182,9 @@ Need more? Write to contact@couponsrouter.com.
 
 ## What we receive
 
-What your assistant sends to answer you: the store or product link, and the country. If you mention them, also a cart total, a code, or that it's your first order. When you say whether a code worked, it sends that too. The tools don't ask for your conversation, name or email.
+What your assistant sends to answer you: the store or product link, and the country. If you mention them, also a cart total, codes to try, or that it's your first order. When you say whether a code worked, it sends that too. The tools don't ask for your conversation, name or email.
+
+If a code your assistant sends works and is new to us, we keep the code, what it saved and the name of the app, not who you are. A person checks it before we show it to anyone.
 
 For each call we record the tool, the store, the result and how long it took. We delete these records after 90 days. We don't store IP addresses, and we don't sell data. [Privacy](https://couponsrouter.com/privacy/) · [How we make money](https://couponsrouter.com/disclosure/)
 

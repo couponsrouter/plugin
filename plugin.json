@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "couponsrouter",
-  "version": "1.2.1",
-  "description": "Find coupon codes that were tested in a real cart, and check the discount is real before you pay.",
+  "version": "1.3.0",
+  "description": "Find coupon codes for online stores and see the proof: tested in our own cart, used recently, or published by the store.",
   "author": {
     "name": "CouponsRouter",
     "url": "https://couponsrouter.com"
@@ -20,8 +20,8 @@
     "com.openai": {
       "interface": {
         "displayName": "CouponsRouter",
-        "shortDescription": "Tested coupon codes",
-        "longDescription": "For people about to pay at an online store. Ask about a store and get the codes we checked, what each one took off a real cart, when we tested it and what it needs to work. Paste a product link and we test codes on that item. Already have a code? Ask if it still works.\n\nFree, no account. Most stores we cover sell to the United States. If nothing works, it says so. It never makes up a code, places an order or asks for your payment details. There is a daily limit on lookups.",
+        "shortDescription": "Coupon codes with proof",
+        "longDescription": "For people about to pay at an online store. Ask about a store and get codes with their proof: what a code took off in our own cart test, when it last worked, or that the store published it. You also see what it needs to work. Paste a product link and we test codes on that item. Already have a code, or found one somewhere else? We try it in a real cart.\n\nFree, no account. Most stores we check every day sell to the United States, and you can ask about stores in other countries too. If nothing works, it says so. It never makes up a code, places an order or asks for your payment details. There is a daily limit on lookups.",
         "developerName": "CouponsRouter",
         "category": "Shopping",
         "capabilities": [
@@ -48,7 +48,7 @@
               "description": "Codes for a named store",
               "prompt": "I'm about to pay at Gymshark. Any code that works?",
               "tools_triggered": "find_coupons",
-              "expected_behavior": "Shows the codes we checked for the store with what came off, on what cart and when. If none is fresh, it says so and offers to look now."
+              "expected_behavior": "Shows the codes for the store, strongest proof first. For a tested code it says what came off, on what cart and when. For the others it says when they last worked or who published them. If none is fresh, it says so and offers to look now."
             },
             {
               "description": "Today's codes, no store named",
@@ -57,10 +57,10 @@
               "expected_behavior": "Lists today's best tested codes from different stores and asks which store the user is buying from."
             },
             {
-              "description": "A product link",
-              "prompt": "Any code for this? https://www.allbirds.com/products/mens-wool-runners",
+              "description": "A product link and a code from elsewhere",
+              "prompt": "Any code for this? https://www.allbirds.com/products/mens-wool-runners I saw WELCOME10 on a blog.",
               "tools_triggered": "search_coupons_live",
-              "expected_behavior": "Tests codes on that item and reports the price before and after. If no code works on it, or the item is gone, it says that instead."
+              "expected_behavior": "Tests the codes, with the one from the blog, on that item and reports the price before and after. If none works on it, or the item is gone, it says that instead."
             },
             {
               "description": "A code the user already has",
@@ -72,7 +72,7 @@
               "description": "Reporting a result",
               "prompt": "I tried WELCOME10 at Allbirds and the store refused it. Let them know.",
               "tools_triggered": "report_coupon_result",
-              "expected_behavior": "Sends the store, the code and the result, then confirms it was recorded. No personal details are sent."
+              "expected_behavior": "Sends the code's id and the result, then confirms it was recorded. No personal details are sent."
             }
           ],
           "negative": [
@@ -97,7 +97,7 @@
         "commerce_description": "It does not sell anything, take payments or place orders. It returns coupon codes and links to the store's own site."
       },
       "publication": {
-        "release_notes": "First release. Look up tested codes for a store, look for codes now, check a code you already have, and report whether a code worked. Includes two Skills: find-coupons and apply-coupon."
+        "release_notes": "Lookups now also give codes that were reported working in the last 72 hours, labelled that way, so the answers match the website. Codes you found somewhere else can be tried in a real cart. Stores outside the United States can be looked up. Marketplaces and stores we don't cover get a clear answer."
       }
     }
   }

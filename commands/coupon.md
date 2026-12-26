@@ -1,5 +1,5 @@
 ---
-description: Find a tested coupon code for a store or a product link
+description: Find a coupon code for a store or a product link, with proof that it works
 argument-hint: "[store or product link] [cart total]"
 ---
 

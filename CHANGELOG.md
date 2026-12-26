@@ -2,6 +2,20 @@
 
 What changed in the plugin. Changes to the documentation alone aren't listed. Dates are in UTC.
 
+## [1.3.0] - 2026-12-26
+
+- Codes from somewhere else can be tried. `search_coupons_live` takes up to eight in `codes`, with a store or a product link, and tries them in a real cart. Only those that take money off are called working. When we find nothing for a store, the answer says so and mentions this.
+- Stores outside the United States can be looked up. Each one is checked for its own country and in its own currency.
+- Lookups now also give codes that a coupon site or shoppers reported working in the last 72 hours. They carry the label `recently_used` and the time they last worked. The answers now match the website.
+- Asking about a marketplace, or about a kind of store we don't cover, gets a clear answer instead of a search.
+- Asking again while a live check is still running no longer uses another one. Most live checks now finish in under ten seconds.
+- Offers that may only be shown on our website are never quoted. The answer links to the store's page instead.
+- The `find-coupons` Skill says how to talk about each label.
+- Answers now have one layout: the code and what it takes off, then a link that opens the store, then what was tested and when. Every code comes with its own link. With a product link, the answer starts with the price with and without the code.
+- Fixed: an item with many sizes was sometimes called sold out when only a later size was in stock.
+- Fixed: in Codex the plugin installed, but its tools never connected, because Codex CLI rejects a field we had in `mcp.json`.
+- The Skill asks to be read before the lookup tools are used. Before, it was often skipped, so its advice had no effect.
+
 ## [1.2.1] - 2026-12-24
 
 - Every manifest now connects to `https://couponsrouter.com/mcp/listed/v1`, the address used in Claude's directory. There, a coupon site saying that a code works doesn't count as proof.
@@ -16,5 +30,6 @@ First public release.
 - A `/couponsrouter:coupon` shortcut for Claude Code.
 - Manifests for Claude Code, Codex and Gemini CLI.
 
+[1.3.0]: https://github.com/couponsrouter/plugin/compare/v1.2.1...v1.3.0
 [1.2.1]: https://github.com/couponsrouter/plugin/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/couponsrouter/plugin/releases/tag/v1.2.0
