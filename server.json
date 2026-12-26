@@ -3,7 +3,7 @@
   "name": "com.couponsrouter/coupons",
   "title": "CouponsRouter",
   "description": "Coupon codes for online stores with proof: cart-tested, used recently, or from the store.",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "websiteUrl": "https://couponsrouter.com",
   "repository": {
     "url": "https://github.com/couponsrouter/plugin",

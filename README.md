@@ -112,7 +112,7 @@ In Claude Code there is also a shortcut: `/couponsrouter:coupon allbirds.com 120
 
 | Tool | What it does | What it changes |
 |---|---|---|
-| `find_coupons` | Codes for a store with their proof, strongest first. With no store named, today's best tested codes from different stores | Nothing |
+| `find_coupons` | Codes for a store with their proof, strongest first. With up to eight stores, the best code at each. With no store named, today's best tested codes from different stores | Nothing |
 | `search_coupons_live` | Looks right now, in up to 30 seconds. With a product link, it tests codes in a cart that holds that item. With codes your assistant already has, it tries those too | Uses one of the day's live checks. The cart is ours, never yours |
 | `check_coupon` | Says whether one code works at one store, from our latest checks, and why not if it was refused | Nothing |
 | `report_coupon_result` | Tells us that a code worked or failed | Adds one report to that code |
