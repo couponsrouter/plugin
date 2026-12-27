@@ -184,7 +184,7 @@ Need more? Write to contact@couponsrouter.com.
 
 What your assistant sends to answer you: the store or product link, and the country. If you mention them, also a cart total, codes to try, or that it's your first order. When you say whether a code worked, it sends that too. The tools don't ask for your conversation, name or email.
 
-If a code your assistant sends works and is new to us, we keep the code, what it saved and the name of the app, not who you are. A person checks it before we show it to anyone.
+If a code your assistant sends works and is new to us, we keep the code, what it saved and the name of the app, not who you are. Other shoppers may then see the code, and we take it down once it stops working. A code it sends as your own is only tested, not shared.
 
 For each call we record the tool, the store, the result and how long it took. We delete these records after 90 days. We don't store IP addresses, and we don't sell data. [Privacy](https://couponsrouter.com/privacy/) · [How we make money](https://couponsrouter.com/disclosure/)
 
